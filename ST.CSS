@@ -1,0 +1,166 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        135deg,
+        #0f2027,
+        #203a43,
+        #2c5364
+    );
+    font-family: Arial, sans-serif;
+}
+
+/* Heading */
+
+.heading{
+    color: white;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-align: center;
+
+    animation: headingGlow 2s infinite alternate;
+}
+
+@keyframes headingGlow{
+    from{
+        text-shadow: 0 0 10px cyan;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px cyan,
+        0 0 40px cyan,
+        0 0 60px cyan;
+    }
+}
+
+/* Traffic Light Box */
+
+.traffic-light{
+    width: 220px;
+    padding: 20px;
+    background: #111;
+    border-radius: 20px;
+    border: 4px solid #555;
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.8),
+    0 0 40px rgba(255,255,255,0.1);
+
+    transition: 0.5s;
+}
+
+.traffic-light:hover{
+    transform: scale(1.05);
+}
+
+/* Light Container */
+
+.light-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 120px;
+}
+
+/* Common Light Style */
+
+.light{
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+.light:hover{
+    transform: scale(1.15);
+}
+
+/* Red Light */
+
+.red{
+    background: red;
+    animation: redLight 6s infinite;
+}
+
+/* Yellow Light */
+
+.yellow{
+    background: yellow;
+    animation: yellowLight 6s infinite;
+}
+
+/* Green Light */
+
+.green{
+    background: lime;
+    animation: greenLight 6s infinite;
+}
+
+/* Animations */
+
+@keyframes redLight{
+
+    0%,30%{
+        opacity: 1;
+        box-shadow:
+        0 0 20px red,
+        0 0 40px red,
+        0 0 60px red;
+    }
+
+    31%,100%{
+        opacity: 0.3;
+        box-shadow: none;
+    }
+}
+
+@keyframes yellowLight{
+
+    0%,33%{
+        opacity: 0.3;
+        box-shadow: none;
+    }
+
+    34%,63%{
+        opacity: 1;
+        box-shadow:
+        0 0 20px yellow,
+        0 0 40px yellow,
+        0 0 60px yellow;
+    }
+
+    64%,100%{
+        opacity: 0.3;
+        box-shadow: none;
+    }
+}
+
+@keyframes greenLight{
+
+    0%,66%{
+        opacity: 0.3;
+        box-shadow: none;
+    }
+
+    67%,100%{
+        opacity: 1;
+        box-shadow:
+        0 0 20px lime,
+        0 0 40px lime,
+        0 0 60px lime;
+    }
+}
