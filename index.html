@@ -3,28 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animated Traffic Light</title>
+    <title>Interactive Traffic Light</title>
     <link rel="stylesheet" href="ST.CSS">
 </head>
 <body>
 
-    <h1 class="heading">🎉 Animated Traffic Light 🎉</h1>
+    <h1>🎉TRAFFIC LIGHT  🎉</h1>
 
     <div class="traffic-light">
 
-        <div class="light-container">
-            <div class="light red"></div>
+        <div class="light red"
+             onclick="showMessage('🛑 STOP','red')">
         </div>
 
-        <div class="light-container">
-            <div class="light yellow"></div>
+        <div class="light yellow"
+             onclick="showMessage('⚠ WAIT','yellow')">
         </div>
 
-        <div class="light-container">
-            <div class="light green"></div>
+        <div class="light green"
+             onclick="showMessage('✅ GO','lime')">
         </div>
 
     </div>
+
+    <div id="message">
+        Click Any Light
+    </div>
+
+    <script>
+        function showMessage(text,color){
+
+            let msg =
+            document.getElementById("message");
+
+            msg.innerHTML = text;
+            msg.style.color = color;
+        }
+    </script>
 
 </body>
 </html>
